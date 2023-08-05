@@ -23,8 +23,10 @@ saveManager.Init(mod)
 ***
 ## Tutorials
 
-* Saving data
-* Invalid data
-* Default data
+* [Data structure](https://github.com/maya-bee/IsaacSaveManager/wiki/Data-structure)
+* [Default data](https://github.com/maya-bee/IsaacSaveManager/wiki/Default-data)
+* [Saving data](https://github.com/maya-bee/IsaacSaveManager/wiki/Saving-data)
+* [Invalid data](https://github.com/maya-bee/IsaacSaveManager/wiki/Invalid-data)
+* Callbacks
+* [Using with UnlockAPI](https://github.com/maya-bee/IsaacSaveManager/wiki/Using-with-UnlockAPI)
 * Using with Dead Sea Scrolls
-* Using with UnlockAPI
