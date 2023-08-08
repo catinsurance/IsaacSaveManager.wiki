@@ -17,14 +17,14 @@ function mod:PreSave(data)
     data.file.unlockApi = UnlockAPI.Library:GetSaveData(modName)
 end
 
-saveManager.AddCallback(saveManager.Utility.CustomCallback.PRE_DATA_SAVE, mod.Awesome)
+mod:AddCallback(saveManager.Utility.CustomCallback.PRE_DATA_SAVE, mod.PreSave)
 
 function mod:PostLoad(data)
     -- notice how this callback is provided the entire save file
     UnlockAPI.Library:LoadSaveData(data.file.unlockApi)
 end
 
-saveManager.AddCallback(saveManager.Utility.CustomCallback.POST_DATA_LOAD, mod.AlsoAwesome)
+mod:AddCallback(saveManager.Utility.CustomCallback.POST_DATA_LOAD, mod.PostLoad)
 ```
 
 This completely handles the saving and loading of data for UnlockAPI.
