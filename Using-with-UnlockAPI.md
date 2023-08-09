@@ -17,14 +17,27 @@ function mod:PreSave(data)
     data.file.unlockApi = UnlockAPI.Library:GetSaveData(modName)
 end
 
-mod:AddCallback(saveManager.Utility.CustomCallback.PRE_DATA_SAVE, mod.PreSave)
+-- also notice that custom callbacks use a special function in the save manager!!!
+saveManager.AddCallback(saveManager.Utility.CustomCallback.PRE_DATA_SAVE, mod.PreSave)
 
+-- this primarily handles luamod
 function mod:PostLoad(data)
     -- notice how this callback is provided the entire save file
     UnlockAPI.Library:LoadSaveData(data.file.unlockApi)
 end
 
-mod:AddCallback(saveManager.Utility.CustomCallback.POST_DATA_LOAD, mod.PostLoad)
+-- also notice that custom callbacks use a special function in the save manager!!!
+saveManager.AddCallback(saveManager.Utility.CustomCallback.POST_DATA_LOAD, mod.PostLoad)
+
+-- UnlockAPI wipes data on game start, which is later than the initial load, so load it again in that case.
+function mod:PostLoadGameStart()
+    local data = saveManager.GetUnlockAPISave()
+    if data then
+        UnlockAPI.Library:LoadSaveData(data)
+    end
+end
+
+mod:AddCallback(ModCallbacks.MC_POST_GAME_STARTED, mod.PostLoadGameStart)
 ```
 
 This completely handles the saving and loading of data for UnlockAPI.
