@@ -11,34 +11,29 @@ The default save data is a table exposed through `SaveManager.DEFAULT_SAVE` as w
 There are several different types of save keys to be able to add default data to specific entities or just arbitrary data. Below are the three functions used to store default data for runs and an example of using them.
 
 ### Default data utility functions
-```lua
----@enum DefaultSaveKeys
-SaveManager.DefaultSaveKeys = {
-	PLAYER = "__DEFAULT_PLAYER",
-	FAMILIAR = "__DEFAULT_FAMILIAR",
-	PICKUP = "__DEFAULT_PICKUP",
-	SLOT = "__DEFAULT_SLOT",
-	GLOBAL = "__DEFAULT_GLOBAL",
-}
 
----Adds data that will be automatically added when the run data is first initialized.
----@param dataType DefaultSaveKeys
----@param data table
----@param noHourglass? boolean @If true, will load data in a separate game save that is not affected by Glowing Hourglass.
-SaveManager.Utility.AddDefaultRunData(dataType, data, noHourglass)
+For using any of the default save keys, you will need to use `SaveManager.DefaultSaveKeys` followed by `.PLAYER`, `.FAMILIAR`, `.PICKUP`, `.SLOT`, or `.GLOBAL` or the direct string associated with them.
 
----Adds data that will be automatically added when the floor data is first initialized.
----@param dataType DefaultSaveKeys
----@param data table
----@param noHourglass? boolean @If true, will load data in a separate game save that is not affected by Glowing Hourglass.
-SaveManager.Utility.AddDefaultFloorData(dataType, data, noHourglass)
+### SaveManager.Utility.AddDefaultRunData(dataKey `DefaultSaveKey`, noHourglass `boolean = false`)
 
----Adds data that will be automatically added when the room data is first initialized.
----@param dataType DefaultSaveKeys
----@param data table
----@param noHourglass? boolean @If true, will load data in a separate game save that is not affected by Glowing Hourglass.
-SaveManager.Utility.AddDefaultRoomData(dataType, data, noHourglass)
-```
+This will create data that will always be present in a `run` save. *dataKey is not optional. noHourglass is.* 
+
+- `dataKey`: Provide nothing/nil to add arbitrary data or the PLAYER/FAMILIAR default save key for data specific to those entities.
+- `noHourglass`: If `true`, will instead add the data to the game save that is not affected by the Glowing Hourglass' rewind mechanic.
+
+### SaveManager.Utility.AddDefaultFloorData(dataKey `DefaultSaveKey`, noHourglass `boolean = false`)
+
+This will create data that will always be present in a `floor` save. *dataKey is not optional. noHourglass is.* 
+
+- `dataKey`: Provide nothing/nil to add arbitrary data or any of the default save keys for data specific to that key.
+- `noHourglass`: If `true`, will instead add the data to the game save that is not affected by the Glowing Hourglass' rewind mechanic.
+
+### SaveManager.Utility.AddDefaultRoomData(dataKey `DefaultSaveKey`, noHourglass `boolean = false`)
+
+This will create data that will always be present in a `room` save. *dataKey is not optional. noHourglass is.* 
+
+- `dataKey`: Provide nothing/nil to add arbitrary data or any of the default save keys for data specific to that key.
+- `noHourglass`: If `true`, will instead add the data to the game save that is not affected by the Glowing Hourglass' rewind mechanic.
 
 ### Adding default data for runs and for file-persistent data
 ```lua
