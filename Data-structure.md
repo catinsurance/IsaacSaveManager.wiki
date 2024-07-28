@@ -42,7 +42,9 @@ This holds data related to the current game. It has five subcategories, each of 
 - `floor`: This data is persistent for the floor. This means that when the player enters a new floor, all data in this category is lost.
 - `roomFloor`: This data is similar to `floor`, but separates data by each room's ListIndex, allowing for unique data per-room.
 - `room`: This data is persistent for the room. This means that when the player enters a new room, all data in this category is lost.
-- `pickup`: This data holds four further subcategories that is persistent for either the floor or the whole run, meant specifically for storing pickup data across rooms and floors.
+
+This last subcategory is not considered part of the main four above.
+- `pickup`: This data holds four further subcategories that is persistent for either the floor or the whole run, meant specifically for storing pickup data across rooms and floors. This is mostly used internally in the save manager and not meant for reading directly, but is accessible if you so choose.
 
 All data in this category is affected by [Glowing Hourglass](https://bindingofisaacrebirth.fandom.com/wiki/Glowing_Hourglass), an item which rewinds time by one room. A backup of all data here is kept for one room, and will be restored when this item is used.
 
@@ -64,3 +66,15 @@ Anything can be stored within the following categories, and they're mainly there
 ***
 
 The default structure of the save file is never to be edited, and doing so may cause issues with the mod.
+
+***
+
+## Data types
+There are a total of six categories of data types that cover all of your data-saving needs. These aren't actual literal types you enter nor can see, just displayed for informational purposes.
+
+- `Arbitray`: Not specific to any entity that is used for general purpose. Can be stored in any of the main four data subcategories. Accessed by not providing an entity when obtaining save data. The associated default data key is `SaveManager.DefaultSaveKeys.GLOBAL`.
+- `Player`: Exclusive to players, unique to each player entity. Can be stored in any of the main four data categories. Accessed by providing an `EntityPlayer` object when retrieving save data. The associated default data key is `SaveManager.DefaultSaveKeys.PLAYER`.
+- `Familiar`: Exclusive to familiars, unique to each familiar entity. It can be stored in any of the main four data categories. Accessed by providing an `EntityFamiliar` object when retrieving save data. The associated default data key is `SaveManager.DefaultSaveKeys.FAMILIAR`.
+- `Slot`: Exclusive to slot machines, unique to each slot entity. Can only be stored in the `roomFloor` or `room` data subcategories. Accessed by providing an `EntitySlot` object when retrieving save data. The associated default data key is `SaveManger.DefaultSaveKeys.SLOT`.
+- `Pickup`: Exclusive to pickups, unique to each pickup entity. Can only be stored in the `roomFloor` or `room` data subcategories. Accessed by providing an `EntityPickup` object when retrieving save data. The associated default data key is `SaveManager.DefaultSaveKeys.PICKUP`.
+- `Grid`: Not specific to an entity that is separated by grid index per-room. Can only be stored in the `roomFloor` or `room` data subcategories. Accessed by providing a Vector when retrieving save data, which is converted to a grid index. Does not have an associated default data key.
