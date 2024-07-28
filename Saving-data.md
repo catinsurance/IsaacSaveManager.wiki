@@ -80,6 +80,15 @@ This will return the `settings` save, which is intended to be used to store conf
 
 This will return the `other` save, which is intended to store anything.
 
+### SaveManager.GetPickupSave()
+
+This will return the unique `pickup` save, which returns a table of four data tables to hold pickup data for different scenarios once you move outside the room they were originally located in. **Data is removed from these tables** and re-added to the `game.roomFloor` save when re-entering the room the pickup is located in.
+
+- `floor`: Pickup data will end up here in most cases. Data is persistent for the floor, removed when moving to a new floor.
+- `treasureRoom`: Pickup data if it was located inside a treasure room, but will still be present in `floor`. Persistent for the entire run for the purpose of restoring data while in the Ascent sequence.
+- `bossRoom`: Pickup data if it was located inside a boss room, but will still be present in `floor`. Persistent for the entire run for the purpose of restoring data while in the Ascent sequence.
+- `movingBox`: Pickup data if it was stored inside Moving Box. Persistent for the entire run and is restored when using Moving Box again to unload it's contents.
+
 ## More examples
 
 The multiple different room saves:
