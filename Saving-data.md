@@ -48,21 +48,21 @@ There are many different functions for retrieving the different subcategories of
 This will retrieve a `run` save. *All arguments are optional.* 
 
 - `player`: Providing a player returns a table within the run save specific to that player.
-- `noHourglass`: If `true`, the returned table will not be affected by the Glowing Hourglass's rewind mechanic.
+- `noHourglass`: If `true`, the returned table will not be affected by the Glowing Hourglass' rewind mechanic.
 
 ### SaveManager.GetFloorSave(player `EntityPlayer?`, noHourglass `boolean = false`)
 
 This will retrieve a `floor` save. *All arguments are optional.* 
 
 - `player`: Providing a player returns a table within the floor save specific to that player.
-- `noHourglass`: If `true`, the returned table will not be affected by the Glowing Hourglass's rewind mechanic.
+- `noHourglass`: If `true`, the returned table will not be affected by the Glowing Hourglass' rewind mechanic.
 
 ### SaveManager.GetRoomSave(player `EntityPlayer?`, noHourglass `boolean = false`)
 
 This will retrieve a `room` save. *All arguments are optional.* 
 
 - `player`: Providing a player returns a table within the roomsave specific to that player.
-- `noHourglass`: If `true`, the returned table will not be affected by the Glowing Hourglass's rewind mechanic.
+- `noHourglass`: If `true`, the returned table will not be affected by the Glowing Hourglass' rewind mechanic.
 
 ### SaveManager.GetUnlockAPISave()
 
