@@ -14,21 +14,21 @@ There are several different types of save keys to be able to add default data to
 
 For using any of the default save keys, you will need to use `SaveManager.DefaultSaveKeys` followed by `.PLAYER`, `.FAMILIAR`, `.PICKUP`, `.SLOT`, or `.GLOBAL` or the direct string associated with them.
 
-### SaveManager.Utility.AddDefaultRunData(dataKey `DefaultSaveKey`, noHourglass `boolean = false`)
+### SaveManager.Utility.AddDefaultRunData(`string` DefaultSaveKey, `boolean` noHourglass = false)
 
 This will create data that will always be present in a `run` save. *dataKey is not optional. noHourglass is.* 
 
 - `dataKey`: Provide nothing/nil to add arbitrary data or the PLAYER/FAMILIAR default save key for data specific to those entities.
 - `noHourglass`: If `true`, will instead add the data to the game save that is not affected by the Glowing Hourglass' rewind mechanic.
 
-### SaveManager.Utility.AddDefaultFloorData(dataKey `DefaultSaveKey`, noHourglass `boolean = false`)
+### SaveManager.Utility.AddDefaultFloorData(`string` DefaultSaveKey, `boolean` noHourglass = false)
 
 This will create data that will always be present in a `floor` save. *dataKey is not optional. noHourglass is.* 
 
 - `dataKey`: Provide nothing/nil to add arbitrary data or any of the default save keys for data specific to that key.
 - `noHourglass`: If `true`, will instead add the data to the game save that is not affected by the Glowing Hourglass' rewind mechanic.
 
-### SaveManager.Utility.AddDefaultRoomData(dataKey `DefaultSaveKey`, noHourglass `boolean = false`)
+### SaveManager.Utility.AddDefaultRoomData(`string` DefaultSaveKey, `boolean` noHourglass = false)
 
 This will create data that will always be present in a `room` save. *dataKey is not optional. noHourglass is.* 
 
