@@ -4,5 +4,4 @@
 * ### [Saving data](https://github.com/maya-bee/IsaacSaveManager/wiki/Saving-data)
 * ### [Invalid data](https://github.com/maya-bee/IsaacSaveManager/wiki/Invalid-data)
 * ### [Callbacks](https://github.com/catinsurance/IsaacSaveManager/wiki/Callbacks)
-* ### [Using with UnlockAPI](https://github.com/maya-bee/IsaacSaveManager/wiki/Using-with-UnlockAPI)
 * ### Using with Dead Sea Scrolls (coming soon)
