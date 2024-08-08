@@ -45,8 +45,8 @@ Callbacks created are all Priority callbacks to allow the manager to save/load d
 - For saving the mod's data before it's unloaded, which is either when using the luamod command or when disabling the mod.
 ***
 - Priority: IMPORTANT
-- Callbacks: MC_INPUT_ACTION
-- Runs at the absolute earliest as possible to re-load data. This currently saves, but does not re-load data if luamodding inside the main menu with REPENTOGON.
+- Callbacks: MC_INPUT_ACTION, (REPENTOGON) MC_MENU_INPUT_ACTION
+- Runs at the absolute earliest as possible to reload data.
 
 ### Resetting, loading, and saving data
 - Priority: EARLY
