@@ -1,5 +1,7 @@
 Save data is structured in a specific, organized way.
 
+***
+
 ## Data structure
 
 The default save file looks like this when unedited:
