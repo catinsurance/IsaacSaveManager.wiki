@@ -13,35 +13,39 @@ Adding callbacks within your mod is quite simple! It must be done after the mana
 
 ## Callback IDs
 
-### SaveManager.Utility.PRE_DATA_LOAD - function(`table` modRef, `table` dataCache, `boolean` isLuamod)
+### SaveManager.Utility.PRE_DATA_LOAD - function(`table` modRef, `table` saveData, `boolean` isLuamod): saveData
 
 Called before save data is loaded for the Save Manager, overwriting the previous data. Loading data is done as soon as the player is initialized when starting/continuing a run, upon using the luamod command, or if you have REPENTOGON, whenever a save file is selected.
 
 - `modRef`: The ModReference this callback was added to, which is standard for all callbacks.
-- `dataCache`: The entire save data with the table variables `game`, `gameNoBackup`, `hourglassBackup`, and `file`.
+- `saveData`: The entire save data with the table variables `game`, `gameNoBackup`, `hourglassBackup`, and `file`.
 - `isLuamod`: Is true if the data was loaded through use of the `luamod` command. `false` otherwise.
 
-### SaveManager.Utility.POST_DATA_LOAD - function(`table` modRef, `table` dataCache, `boolean` isLuamod)
+You can return any table to overwrite the data before its loaded.
+
+### SaveManager.Utility.POST_DATA_LOAD - function(`table` modRef, `table` saveData, `boolean` isLuamod)
 
 Called after save data is loaded for the Save Manager, overwriting the previous data. Loading data is done as soon as the player is initialized when starting/continuing a run, upon using the luamod command, or if you have REPENTOGON, whenever a save file is selected.
 
 - `modRef`: The ModReference this callback was added to, which is standard for all callbacks.
-- `dataCache`: The entire save data with the table variables `game`, `gameNoBackup`, `hourglassBackup`, and `file`.
+- `saveData`: The entire save data with the table variables `game`, `gameNoBackup`, `hourglassBackup`, and `file`.
 - `isLuamod`: Is true if the data was loaded through use of the `luamod` command. `false` otherwise.
 
-### SaveManager.Utility.PRE_DATA_SAVE - function(`table` modRef, `table` dataCache)
+### SaveManager.Utility.PRE_DATA_SAVE - function(`table` modRef, `table` saveData): boolean
 
 Called before save data is saved for the Save Manager. Specifically done after copying the data for saving was done successfully, but before it's validated for json usage. Saving data is done when moving to a new floor, exiting/ending a run, or before the mod is unloaded (either through disabling the mod or using the `luamod` command).
 
 - `modRef`: The ModReference this callback was added to, which is standard for all callbacks.
-- `dataCache`: The entire save data with the table variables `game`, `gameNoBackup`, `hourglassBackup`, and `file`.
+- `saveData`: The entire save data with the table variables `game`, `gameNoBackup`, `hourglassBackup`, and `file`.
 
-### SaveManager.Utility.POST_DATA_SAVE - function(`table` modRef, `table` dataCache)
+You can return any table to overwrite the data before its saved into the ModReference. This means it will not actually be available outside of POST_DATA_SAVE or until its loaded again.
+
+### SaveManager.Utility.POST_DATA_SAVE - function(`table` modRef, `table` saveData)
 
 Called after save data is saved for the Save Manager successfully. Saving data is done when moving to a new floor, exiting/ending a run, or before the mod is unloaded (either through disabling the mod or using the `luamod` command).
 
 - `modRef`: The ModReference this callback was added to, which is standard for all callbacks.
-- `dataCache`: The entire save data with the table variables `game`, `gameNoBackup`, `hourglassBackup`, and `file`.
+- `saveData`: The entire save data with the table variables `game`, `gameNoBackup`, `hourglassBackup`, and `file`.
 
 ## Example usage
 
