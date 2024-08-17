@@ -54,14 +54,14 @@ local mod = RegisterMod("MyMod", 1)
 local saveManager = require("src.saveManager")
 saveManager.Init(mod)
 
-function mod:OnPostDataLoad(dataCache, isLuamod)
-    dataCache.file.other.HasLoaded = true
+function mod:OnPostDataLoad(saveData, isLuamod)
+    saveData.file.other.HasLoaded = true
 end
 
 saveManager.AddCallback(SaveManager.Utility.CustomCallback.POST_DATA_LOAD, mod.OnPostDataLoad)
 
-local function onPreDataSave(modRef, dataCache)
-    dataCache.file.other.SaveThis = true
+local function onPreDataSave(modRef, saveData)
+    saveData.file.other.SaveThis = true
 end
 
 saveManager.AddCallback(SaveManager.Utility.CustomCallback.PRE_DATA_SAVE, onPreDataSave)
