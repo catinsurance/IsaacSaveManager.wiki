@@ -43,7 +43,7 @@ You'll notice that `SaveManager.GetRunSave()` has two optional arguments. You ca
 
 There are many different functions for retrieving the different subcategories of data. **All of these functions will error if the save manager has not been initialized or the data has not been loaded from file before they were called.**
 
-In regards to entities, this only supports players, familiars, pickups, slots, and grid entities. **Only players and familiars** can be accessed from the Run and Floor saves
+In regards to entities, this only supports players, familiars, pickups, slots, and grid entities. **Only players and familiars** can be accessed from the Run and Floor saves.
 
 ### Pickup data
 If your data is a pickup, it will return a table of {InitSeed: integer, RerollSave: table, NoRerollSave: table}. Please access your data from the Reroll or NoRerollSave. You can create a wrapper of calling either if you wish!
