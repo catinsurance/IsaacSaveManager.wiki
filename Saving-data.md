@@ -39,14 +39,18 @@ mod:AddCallback(ModCallbacks.MC_POST_RENDER, mod.OnRender)
 
 You'll notice that `SaveManager.GetRunSave()` has two optional arguments. You can learn more about that below.
 
-## Retrieving data
+## Notes on retrieving data
 
 There are many different functions for retrieving the different subcategories of data. **All of these functions will error if the save manager has not been initialized or the data has not been loaded from file before they were called.**
 
 In regards to entities, this only supports players, familiars, pickups, slots, and grid entities. **Only players and familiars** can be accessed from the Run and Floor saves.
 
-### Pickup data
 If your data is a pickup, it will return a table of {InitSeed: integer, RerollSave: table, NoRerollSave: table}. Please access your data from the Reroll or NoRerollSave. You can create a wrapper of calling either if you wish!
+
+Lastly, **DO NOT ACCESS SAVE DATA AT RUNTIME!! YOUR MOD WILL ERROR!!**
+By runtime, this means right inside the lua file that's loaded when the mod is loaded, which is while the game is booting up. If you have arbitrary data you wish to use as early as possible, please use the `POST_DATA_LOAD` callback explained within the [Callbacks page](https://github.com/catinsurance/IsaacSaveManager/wiki/Callbacks)
+
+## Data retrieval functions
 
 ### SaveManager.GetRunSave(entity `Entity?`, noHourglass `boolean = false`)
 
