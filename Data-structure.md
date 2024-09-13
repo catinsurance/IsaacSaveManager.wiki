@@ -58,7 +58,6 @@ This category is identical to `game` with one key difference: it isn't affected 
 
 All data in file is saved unconditionally, and will not be lost under any condition. Four categories can be found here:
 
-- `unlockApi`: An arbitrary table that is intended to be used with [UnlockAPI](https://github.com/dsju/unlockapi), a library for creating custom unlockables.
 - `deadSeaScrolls`: An arbitrary table that is intended to be used with [Dead Sea Scrolls](https://github.com/Meowlala/DeadSeaScrollsMenu), a library for creating custom menus.
 - `settings`: An arbitrary table that is meant to be used to store settings for your mod.
 - `other`: An arbitrary table that has no intended use.
