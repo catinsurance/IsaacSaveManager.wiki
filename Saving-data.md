@@ -43,30 +43,45 @@ You'll notice that `SaveManager.GetRunSave()` has two optional arguments. You ca
 
 There are many different functions for retrieving the different subcategories of data. **All of these functions will error if the save manager has not been initialized or the data has not been loaded from file before they were called.**
 
-### SaveManager.GetRunSave(player `EntityPlayer?`, noHourglass `boolean = false`)
+In regards to entities, this only supports players, familiars, pickups, slots, and grid entities. **Only players and familiars** can be accessed from the Run and Floor saves
+
+### Pickup data
+If your data is a pickup, it will return a table of {InitSeed: integer, RerollSave: table, NoRerollSave: table}. Please access your data from the Reroll or NoRerollSave. You can create a wrapper of calling either if you wish!
+
+### SaveManager.GetRunSave(entity `Entity?`, noHourglass `boolean = false`)
 
 This will retrieve a `run` save. *All arguments are optional.* 
 
-- `player`: Providing a player returns a table within the run save specific to that player.
+- `entity`: If an entity is provided, returns an entity specific save within the run save. Otherwise, returns arbitrary data in the save not attached to an entity.
 - `noHourglass`: If `true`, the returned table will not be affected by the Glowing Hourglass' rewind mechanic.
 
-### SaveManager.GetFloorSave(player `EntityPlayer?`, noHourglass `boolean = false`)
+### SaveManager.GetFloorSave(entity `Entity?`, noHourglass `boolean = false`)
 
 This will retrieve a `floor` save. *All arguments are optional.* 
 
-- `player`: Providing a player returns a table within the floor save specific to that player.
+- `entity`: If an entity is provided, returns an entity specific save within the run save. Otherwise, returns arbitrary data in the save not attached to an entity.
 - `noHourglass`: If `true`, the returned table will not be affected by the Glowing Hourglass' rewind mechanic.
 
-### SaveManager.GetRoomSave(player `EntityPlayer?`, noHourglass `boolean = false`)
+### SaveManager.GetRoomFloorSave(entity `Entity?`, noHourglass `boolean = false`, listIndex `integer?`)
+### SaveManager.GetRoomFloorSave(gridEnt `Vector?`, noHourglass `boolean = false`, listIndex `integer?`)
+
+This will retrieve a `roomFloor` save. *All arguments are optional.* 
+
+- `entity`: If an entity is provided, returns an entity specific save within the run save. Otherwise, returns arbitrary data in the save not attached to an entity.
+- `gridEnt`: If a vector is provided instead of an entity, returns a grid index specific save.
+- `noHourglass`: If `true`, the returned table will not be affected by the Glowing Hourglass' rewind mechanic.
+- `listIndex`: If provided, returns save data for the provided `listIndex` instead of the index of the current room.
+
+### SaveManager.GetRoomSave(entity `Entity?`, noHourglass `boolean = false`)
 
 This will retrieve a `room` save. *All arguments are optional.* 
 
-- `player`: Providing a player returns a table within the roomsave specific to that player.
+- `entity`: If an entity is provided, returns an entity specific save within the run save. Otherwise, returns arbitrary data in the save not attached to an entity.
 - `noHourglass`: If `true`, the returned table will not be affected by the Glowing Hourglass' rewind mechanic.
 
-### SaveManager.GetUnlockAPISave()
+### SaveManager.TryGetRun/Floor/RoomFloor/RoomSave()
 
-This will return the `unlockApi` save, which is intended to be used with [UnlockAPI](https://github.com/dsju/unlockapi).
+Has all the exact arguments as their non-"Try" counterparts. This will **not** create new save data as opposed to the other functions when called. Useful if you wish to check if data exists without unnecessarily creating it.
 
 ### SaveManager.GetDeadSeaScrollsSave()
 
@@ -82,7 +97,7 @@ This will return the `other` save, which is intended to store anything.
 
 ### SaveManager.GetPickupSave()
 
-This will return the unique `pickup` save, which returns a table of four data tables to hold pickup data for different scenarios once you move outside the room they were originally located in. **Data is removed from these tables** and re-added to the `game.roomFloor` save when re-entering the room the pickup is located in.
+This will return the unique `pickup` save, which returns a table of four data tables to hold pickup data for different scenarios once you move outside the room they were originally located in. **Data is removed from these tables** and re-added to the `game.roomFloor` save when re-entering the room the pickup is located in. **This is unnecessary for normal usage and mostly used internally. Please use the roomFloor save instead if you're just looking to get in-room pickup data.**
 
 - `floor`: Pickup data will end up here in most cases. Data is persistent for the floor, removed when moving to a new floor.
 - `treasureRoom`: Pickup data if it was located inside a treasure room, but will still be present in `floor`. Persistent for the entire run for the purpose of restoring data while in the Ascent sequence.
