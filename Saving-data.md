@@ -52,7 +52,30 @@ If your data is a pickup, it will return a table of the following:
 - `InitSeedBackup` - When an item is rerolled or flipped, a backup of `InitSeed` is stored here. Used to check if the next reroll or flip has this stored InitSeed.
 - `NoRerollSaveBackup` - When an item is rerolled or flipped, a backup of `NoRerollSave` is stored here. Will restore `NoRerollSave` with itself instead of resetting it if the `InitSeedBackup` check goes through.
 
-There is no punishment for storing data directly at the root of the table, however default data will only fill into RerollSave NoRerollSave.
+There is no punishment for storing data directly at the root of the table, however default data will only fill into RerollSave and NoRerollSave. It's advised you create a wrapper for accessing either save data points.
+
+```lua
+local mod = RegisterMod("My spectacular mod", 1)
+local saveManager = include("scripts.save_manager")
+saveManager.Init(mod)
+
+function mod:GetPickupSave(pickup, rerollPersist)
+    local pickupSave = saveManager.GetRoomFloorSave(pickup)
+    return rerollPersist and pickupSave.RerollSave or pickupSave.NoRerollSave
+end
+
+function mod:OnPickupInit(pickup)
+    local saveData = mod:GetPickupSave(pickup) --This save data will not persist when the pickup is rerolled or flipped
+    local rerollSaveData = mod:GetPickupSave(pickup, true) --This save data will persist when the pickup is rerolled or flipped
+    if not rerollSaveData.Foo then
+        rerollSaveData.Foo = "Foo"
+        saveData.Bar = "Bar"
+    end
+    print(saveData.Bar) --Will print once. After a reroll, this will print nil.
+    print(rerollSaveData.Foo) --Will print every time the init function is triggered.
+end
+mod:AddCallback(ModCallbacks.MC_POST_PICKUP_INIT, mod.OnPickupInit)
+```
 
 Lastly, **DO NOT ACCESS SAVE DATA AT RUNTIME!! YOUR MOD WILL ERROR!!**
 By runtime, this means right inside the lua file that's loaded when the mod is loaded, which is while the game is booting up. If you have arbitrary data you wish to use as early as possible, please use the `POST_DATA_LOAD` callback explained within the [Callbacks page](https://github.com/catinsurance/IsaacSaveManager/wiki/Callbacks)
