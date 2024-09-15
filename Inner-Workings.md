@@ -3,7 +3,7 @@ Details on how exactly the Save Manager functions with all of its systems.
 ***
 
 ## Pre-Initialization
-The Save Manager typically stops you from using it before it's initialized. The only exception to this is adding default data through the use of the functions described in the [Default data](https://github.com/catinsurance/IsaacSaveManager/wiki/Default-data) page, which will prepare default data for when the manager is initialized.
+The Save Manager typically stops you from using it before it's initialized. The only exception to this is adding default data through the use of the functions described in the [Default data](https://github.com/catinsurance/IsaacSaveManager/wiki/Default-data) page, which will prepare default data for when the manager is initialized. The reason why this is in place is to stop you from accessing data before it's gone through default data initialization, pickup data, and most important with REPENTOGON, before a save file is selected.
 
 You can add default data for players, familiars, slots, or pickups. For Run and Floor data, you can only initialize players and familiars. Grid index-specific data and RoomFloor data cannot have default data added as it's unnecessary.
 
@@ -11,7 +11,7 @@ You can add default data for players, familiars, slots, or pickups. For Run and 
 Initialization comes in two steps: Calling `SaveManager.Init()` to create the appropriate callbacks and having save data prepared for accessing. Attempting to access data before either of these happen will result in an error and any functions called to retrieve data will return nil.
 
 ## Important functions
-The following are important functions to be knowledgable of when this page refers to copying, patching, loading, or saving data
+The following are important functions to be knowledgeable of when this page refers to copying, patching, loading, or saving data
 
 ### SaveManager.Utility.DeepCopy(`table` tableToCppy)
 Completely copies the provided table into a new table, which is the one returned. Used when saving data, or when transferring data to the hourglass backup
