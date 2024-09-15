@@ -45,7 +45,14 @@ There are many different functions for retrieving the different subcategories of
 
 In regards to entities, this only supports players, familiars, pickups, slots, and grid entities. **Only players and familiars** can be accessed from the Run and Floor saves.
 
-If your data is a pickup, it will return a table of {InitSeed: integer, RerollSave: table, NoRerollSave: table}. Please access your data from the Reroll or NoRerollSave. You can create a wrapper of calling either if you wish!
+If your data is a pickup, it will return a table of the following:
+- `InitSeed` - A stored InitSeed for internal tracking purposes.
+- `RerollSave` - For save data. Will not reset when an item is rerolled or flipped.
+- `NoRerollSave` - For save data. Will reset when an item is rerolled or flipped.
+- `InitSeedBackup` - When an item is rerolled or flipped, a backup of `InitSeed` is stored here. Used to check if the next reroll or flip has this stored InitSeed.
+- `NoRerollSaveBackup` - When an item is rerolled or flipped, a backup of `NoRerollSave` is stored here. Will restore `NoRerollSave` with itself instead of resetting it if the `InitSeedBackup` check goes through.
+
+There is no punishment for storing data directly at the root of the table, however default data will only fill into RerollSave NoRerollSave.
 
 Lastly, **DO NOT ACCESS SAVE DATA AT RUNTIME!! YOUR MOD WILL ERROR!!**
 By runtime, this means right inside the lua file that's loaded when the mod is loaded, which is while the game is booting up. If you have arbitrary data you wish to use as early as possible, please use the `POST_DATA_LOAD` callback explained within the [Callbacks page](https://github.com/catinsurance/IsaacSaveManager/wiki/Callbacks)
