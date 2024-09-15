@@ -4,5 +4,4 @@
 * ### [Saving data](https://github.com/maya-bee/IsaacSaveManager/wiki/Saving-data)
 * ### [Invalid data](https://github.com/maya-bee/IsaacSaveManager/wiki/Invalid-data)
 * ### [Callbacks](https://github.com/catinsurance/IsaacSaveManager/wiki/Callbacks)
-* ### Using with Dead Sea Scrolls (coming soon)
 * ### [Inner Workings](https://github.com/catinsurance/IsaacSaveManager/wiki/Inner-Workings)
