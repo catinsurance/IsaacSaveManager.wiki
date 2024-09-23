@@ -1,5 +1,7 @@
 Welcome to the IsaacSaveManager wiki!
 
+This wiki's pages is up to date for v2.1.3
+
 ***
 ## Setting up
 
