@@ -4,3 +4,4 @@
 * ### [Saving data](https://github.com/maya-bee/IsaacSaveManager/wiki/Saving-data)
 * ### [Invalid data](https://github.com/maya-bee/IsaacSaveManager/wiki/Invalid-data)
 * ### [Callbacks](https://github.com/catinsurance/IsaacSaveManager/wiki/Callbacks)
+* ### [SubPlayer Details](https://github.com/catinsurance/IsaacSaveManager/wiki/Handling-SubPlayer-saves-HudHelper-interaction)
