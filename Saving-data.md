@@ -43,16 +43,16 @@ You'll notice that `SaveManager.GetRunSave()` has two optional arguments. You ca
 
 There are many different functions for retrieving the different subcategories of data. **All of these functions will error if the save manager has not been initialized or the data has not been loaded from file before they were called.**
 
-In regards to entities, this only supports players, familiars, pickups, slots, and grid entities. **Only players and familiars** can be accessed from the Run and Floor saves.
+In regards to entities, this supports players, familiars, pickups, slots, grid indexes, bombs, and persistent NPCs. **Only players and familiars** can be provided into the Run and Floor saves.
 
-If your data is a pickup, it will return a table of the following:
+If your data is a pickup, and attempt to use a generic save data getter, it will return a table of the following:
 - `InitSeed` - A stored InitSeed for internal tracking purposes.
 - `RerollSave` - For save data. Will not reset when an item is rerolled or flipped.
 - `NoRerollSave` - For save data. Will reset when an item is rerolled or flipped.
 - `InitSeedBackup` - When an item is rerolled or flipped, a backup of `InitSeed` is stored here. Used to check if the next reroll or flip has this stored InitSeed.
 - `NoRerollSaveBackup` - When an item is rerolled or flipped, a backup of `NoRerollSave` is stored here. Will restore `NoRerollSave` with itself instead of resetting it if the `InitSeedBackup` check goes through.
 
-There is no punishment for storing data directly at the root of the table, however default data will only fill into RerollSave and NoRerollSave. It's advised you create a wrapper for accessing either save data points.
+There is no punishment for storing data directly at the root of the table, however default data will only fill into RerollSave and NoRerollSave. SaveManager provides unique functions to handle getting the right pickup save for you
 
 ```lua
 local mod = RegisterMod("My spectacular mod", 1)
@@ -65,8 +65,8 @@ function mod:GetPickupSave(pickup, rerollPersist)
 end
 
 function mod:OnPickupInit(pickup)
-    local saveData = mod:GetPickupSave(pickup) --This save data will not persist when the pickup is rerolled or flipped
-    local rerollSaveData = mod:GetPickupSave(pickup, true) --This save data will persist when the pickup is rerolled or flipped
+    local saveData = mod:GetNoRerollPickupSave(pickup) --This save data will not persist when the pickup is rerolled or flipped
+    local rerollSaveData = mod:GetRerollPickupSave(pickup, true) --This save data will persist when the pickup is rerolled or flipped
     if not rerollSaveData.Foo then
         rerollSaveData.Foo = "Foo"
         saveData.Bar = "Bar"
@@ -82,44 +82,76 @@ By runtime, this means right inside the lua file that's loaded when the mod is l
 
 ## Data retrieval functions
 
-### SaveManager.GetRunSave(entity `Entity?`, noHourglass `boolean = false`)
+### SaveManager.GetRunSave(entity `Entity?`, noHourglass `boolean = false`, allowSoulSave `boolean?`)
 
 This will retrieve a `run` save. *All arguments are optional.* 
 
-- `entity`: If an entity is provided, returns an entity specific save within the run save. Otherwise, returns arbitrary data in the save not attached to an entity.
-- `noHourglass`: If `true`, the returned table will not be affected by the Glowing Hourglass' rewind mechanic.
+- `entity`: If an entity is provided, returns an entity specific save within the run save. Otherwise, returns arbitrary data in the save not attached to an entity
+- `noHourglass`: If set to `true`, the returned table will not be affected by the Glowing Hourglass' rewind mechanic
+- `allowSoulSave`: If set to `true`, and if the passed entity is The Soul as the active form, will return a differently indexed save
 
-### SaveManager.GetFloorSave(entity `Entity?`, noHourglass `boolean = false`)
+### SaveManager.GetFloorSave(entity `Entity?`, noHourglass `boolean = false`, allowSoulSave `boolean`)
 
 This will retrieve a `floor` save. *All arguments are optional.* 
 
-- `entity`: If an entity is provided, returns an entity specific save within the run save. Otherwise, returns arbitrary data in the save not attached to an entity.
-- `noHourglass`: If `true`, the returned table will not be affected by the Glowing Hourglass' rewind mechanic.
+- `entity`: If an entity is provided, returns an entity specific save within the run save. Otherwise, returns arbitrary data in the save not attached to an entity
+- `noHourglass`: If set to `true`, the returned table will not be affected by the Glowing Hourglass' rewind mechanic
+- `allowSoulSave`: If set to `true`, and if the passed entity is The Soul as the active form, will return a differently indexed save
 
-### SaveManager.GetRoomFloorSave(entity `Entity?`, noHourglass `boolean = false`, listIndex `integer?`)
-### SaveManager.GetRoomFloorSave(gridEnt `Vector?`, noHourglass `boolean = false`, listIndex `integer?`)
-
-This will retrieve a `roomFloor` save. *All arguments are optional.* 
-
-- `entity`: If an entity is provided, returns an entity specific save within the run save. Otherwise, returns arbitrary data in the save not attached to an entity.
-- `gridEnt`: If a vector is provided instead of an entity, returns a grid index specific save.
-- `noHourglass`: If `true`, the returned table will not be affected by the Glowing Hourglass' rewind mechanic.
-- `listIndex`: If provided, returns save data for the provided `listIndex` instead of the index of the current room.
-
-### SaveManager.GetRoomSave(entity `Entity?`, noHourglass `boolean = false`)
+### SaveManager.GetRoomSave(entity `Entity?`, noHourglass `boolean = false`, listIndex `integer?`, allowSoulSave `boolean?`)
+### SaveManager.GetRoomSave(gridIndex `integer?`, noHourglass `boolean = false`, listIndex `integer?`, allowSoulSave `boolean?`)
 
 This will retrieve a `room` save. *All arguments are optional.* 
 
 - `entity`: If an entity is provided, returns an entity specific save within the run save. Otherwise, returns arbitrary data in the save not attached to an entity.
-- `noHourglass`: If `true`, the returned table will not be affected by the Glowing Hourglass' rewind mechanic.
+- `gridIndex`: If an integer is provided instead of an entity, returns a grid index-specific save
+- `noHourglass`: If set to `true`, the returned table will not be affected by the Glowing Hourglass' rewind mechanic
+- `listIndex`: If provided, returns save data for the provided `listIndex` instead of the index of the current room
+- `allowSoulSave`: If set to `true`, and if the passed entity is The Soul as the active form, will return a differently indexed save
 
-### SaveManager.TryGetRun/Floor/RoomFloor/RoomSave()
+### SaveManager.GetTempSave(entity `Entity?`, noHourglass `boolean = false`, allowSoulSave `boolean?`, allowSoulSave `boolean?)
+### SaveManager.GetTempSave(gridIndex `integer?`, noHourglass `boolean = false`, listIndex `integer?`, allowSoulSave `boolean?`)
+
+This will retrieve a `temp` save. *All arguments are optional.* 
+
+- `entity`: If an entity is provided, returns an entity specific save within the run save. Otherwise, returns arbitrary data in the save not attached to an entity
+- `noHourglass`: If set to `true`, the returned table will not be affected by the Glowing Hourglass' rewind mechanic
+- `listIndex`: If provided, returns save data for the provided `listIndex` instead of the index of the current room
+- `allowSoulSave`: If set to `true`, and if the passed entity is The Soul as the active form, will return a differently indexed save
+
+### SaveManager.TryGet[Run/Floor/Room/Temp]Save()
+
+Has all the exact arguments as their non-"Try" counterparts. This will **not** create new save data as opposed to the other functions when called. Useful if you wish to check if data exists without unnecessarily creating it.
+
+### SaveManager.GetRerollPickupSave(pickup `EntityPickup`, noHourglass `boolean?`
+
+Provided a save for pickups that will persist between rerolls.
+
+- `pickup`: The EntityPickup to obtain save data from
+- `noHourglass`: If set to `true`, the returned table will not be affected by the Glowing Hourglass' rewind mechanic
+
+### SaveManager.GetNoRerollPickupSave(pickup `EntityPickup`, noHourglass `boolean?`
+
+Provided a save for pickups that will not persist between rerolls.
+
+- `pickup`: The EntityPickup to obtain save data from
+- `noHourglass`: If set to `true`, the returned table will not be affected by the Glowing Hourglass' rewind mechanic
+
+### SaveManager.TryGet[GetRerollPickup/GetNoRerollPickupSave]Save()
 
 Has all the exact arguments as their non-"Try" counterparts. This will **not** create new save data as opposed to the other functions when called. Useful if you wish to check if data exists without unnecessarily creating it.
 
 ### SaveManager.GetDeadSeaScrollsSave()
 
 This will return the `deadSeaScrolls` save, which is intended to be used with [Dead Sea Scrolls](https://github.com/Meowlala/DeadSeaScrollsMenu).
+
+### SaveManager.MenuProvider
+
+Not a function, but instead a table preloaded with all the MenuProvider functions you would normally need to provide for DSS.
+
+### SaveManager.GetMinimapAPISave()
+
+This will return the `minimapAPI` save, which is intended to be used with [MinimapAPI](https://github.com/TazTxUK/MinimapAPI). SaveManager automatically handles overriding save data that MinimapAPI would normally do itself and, as such, is stored here.
 
 ### SaveManager.GetSettingsSave()
 
@@ -129,14 +161,9 @@ This will return the `settings` save, which is intended to be used to store conf
 
 This will return the `other` save, which is intended to store anything.
 
-### SaveManager.GetPickupSave()
+### SaveManager.GetOutOfRoomPickupSave()
 
-This will return the unique `pickup` save, which returns a table of four data tables to hold pickup data for different scenarios once you move outside the room they were originally located in. **Data is removed from these tables** and re-added to the `game.roomFloor` save when re-entering the room the pickup is located in. **This is unnecessary for normal usage and mostly used internally. Please use the roomFloor save instead if you're just looking to get in-room pickup data.**
-
-- `floor`: Pickup data will end up here in most cases. Data is persistent for the floor, removed when moving to a new floor.
-- `treasureRoom`: Pickup data if it was located inside a treasure room, but will still be present in `floor`. Persistent for the entire run for the purpose of restoring data while in the Ascent sequence.
-- `bossRoom`: Pickup data if it was located inside a boss room, but will still be present in `floor`. Persistent for the entire run for the purpose of restoring data while in the Ascent sequence.
-- `movingBox`: Pickup data if it was stored inside Moving Box. Persistent for the entire run and is restored when using Moving Box again to unload it's contents.
+This will return the unique `pickupRoom` save, which holds pickup data with a different, unique index than usual once you move outside the room they were originally located in. **Data is removed from these tables** and re-added to the `room` save when re-entering the room the pickup is located in. **This is unnecessary for normal usage and mostly used internally. Please use the `room` save instead if you're just looking to get in-room pickup data.**
 
 ## More examples
 
@@ -162,3 +189,4 @@ function mod:OnNewRoom()
 end
 
 mod:AddCallback(ModCallbacks.MC_POST_NEW_ROOM, mod.OnNewRoom)
+```
