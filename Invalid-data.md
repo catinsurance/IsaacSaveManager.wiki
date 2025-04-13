@@ -88,9 +88,9 @@ local badTable = {
 }
 ```
 
-## Functions
+## Improper value types
 
-Tables containing functions cannot be encoded by json encoder.
+Tables containing anything other than strings, numbers, booleans, or other tables cannot be encoded by json.
 
 ```lua
 local badTable = {
