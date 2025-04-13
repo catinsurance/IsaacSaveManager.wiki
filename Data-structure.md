@@ -33,10 +33,10 @@ The default save file looks like this when unedited:
 }
 ```
 
-As you can see, the a save file is split up into three categories: `game`, `gameNoBackup`, and `file`. Let's go over each category.
+The a save file is split up into three categories: `game`, `gameNoBackup`, and `file`. Let's go over each category.
 
 ### **`game`**
-This holds data related to the current game. It has five subcategories, each of which behave differently:
+This holds data related to the current game. It has eight subcategories, each of which behave differently:
 
 - `run`: Things in this table are persistent throughout the entire run.
 - `floor`: Things in this table are persistent only for the current floor.
@@ -47,11 +47,11 @@ This holds data related to the current game. It has five subcategories, each of 
 - `treasureRoom`: Things in this table are persistent for the entire run, meant for when you revisit Treasure Room in the Ascent.
 - `bossRoom`: Things in this table are persistent for the entire run, meant for when you revisit Boss Room in the Ascent.
 
-All data (except for pickupRoom) is affected by [Glowing Hourglass](https://bindingofisaacrebirth.fandom.com/wiki/Glowing_Hourglass), an item which rewinds time by one room. A backup of all data here is kept for one room, and will be restored when this item is used.
+The `run`, `floor`, `room`, and `temp` saves are affected by [Glowing Hourglass](https://bindingofisaacrebirth.fandom.com/wiki/Glowing_Hourglass), an item which rewinds time by one room. A backup of all data here is kept for one room, and will be restored when this item is used.
 
 ### **`gameNoBackup`**
 
-This category is identical to `game` with one key difference: it isn't affected by Glowing Hourglass. The vanilla game will rewind certain save data, such as the state of some passive items, when this item is used, but sometimes it is preferable to keep data consistent no matter what. The `pickup` save data is also not available here, as it is used exclusively to keep track of pickup data outside of their rooms and must stay accurate to what pickups exist in the run.
+This category is identical to `game` with one key difference: it isn't affected by Glowing Hourglass. The vanilla game will rewind certain save data, such as the state of some passive items, when this item is used, but sometimes it is preferable to keep data consistent no matter what. The `pickupRoom`, `movingBox`, `treasureRoom`, and `bossRoom` saves are also not available here, as it is used exclusively to keep track of pickup data outside of their rooms and must stay accurate to what pickups exist in the run.
 
 ### **`file`**
 
