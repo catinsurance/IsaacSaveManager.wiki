@@ -12,7 +12,7 @@ There are several different types of save keys to be able to add default data to
 
 ### Default data utility functions
 
-For using any of the default save keys, you will need to use `SaveManager.DefaultSaveKeys` followed by `.PLAYER`, `.FAMILIAR`, `.PICKUP`, `.SLOT`, or `.GLOBAL` or the direct string associated with them.
+For using any of the default save keys, you will need to use `SaveManager.DefaultSaveKeys` followed by `.PLAYER`, `.FAMILIAR`, `.PICKUP`, `.SLOT`, `.BOMB`, or `.GLOBAL` or the direct string associated with them.
 
 ### SaveManager.Utility.AddDefaultRunData(`string` defaultSaveKey, `boolean` noHourglass = false)
 
