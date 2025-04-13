@@ -21,8 +21,8 @@ The default save file looks like this when unedited:
     gameNoBackup = {
         run = {},
         floor = {},
-        roomFloor = {},
-        room = {}
+        room = {},
+        temp = {}
     },
     file = {
         unlockApi = {},
