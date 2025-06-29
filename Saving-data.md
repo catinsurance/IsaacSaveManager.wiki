@@ -137,7 +137,7 @@ A wrapper of `GetRoomSave` to provide convenient accessibility to the unique sav
 - `pickup`: The EntityPickup to obtain save data from
 - `noHourglass`: If set to `true`, the returned table will not be affected by the Glowing Hourglass' rewind mechanic
 
-### SaveManager.TryGet[GetRerollPickup/GetNoRerollPickupSave]Save()
+### SaveManager.TryGet[GetRerollPickup/GetNoRerollPickup]Save()
 
 Has all the exact arguments as their non-"Try" counterparts. This will **not** create new save data as opposed to the other functions when called. Useful if you wish to check if data exists without unnecessarily creating it.
 
