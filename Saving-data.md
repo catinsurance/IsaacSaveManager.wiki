@@ -84,7 +84,7 @@ By runtime, this means right inside the lua file that's loaded when the mod is l
 
 ### SaveManager.GetRunSave(entity `Entity?`, noHourglass `boolean = false`, allowSoulSave `boolean?`)
 
-This will retrieve a `run` save. *All arguments are optional.* 
+This will retrieve a `run` save. This is data that will last the entire run. *All arguments are optional.* 
 
 - `entity`: If an entity is provided, returns an entity specific save within the run save. Otherwise, returns arbitrary data in the save not attached to an entity
 - `noHourglass`: If set to `true`, the returned table will not be affected by the Glowing Hourglass' rewind mechanic
@@ -92,7 +92,7 @@ This will retrieve a `run` save. *All arguments are optional.*
 
 ### SaveManager.GetFloorSave(entity `Entity?`, noHourglass `boolean = false`, allowSoulSave `boolean`)
 
-This will retrieve a `floor` save. *All arguments are optional.* 
+This will retrieve a `floor` save. This data will last for the duration of the current floor. *All arguments are optional.* 
 
 - `entity`: If an entity is provided, returns an entity specific save within the run save. Otherwise, returns arbitrary data in the save not attached to an entity
 - `noHourglass`: If set to `true`, the returned table will not be affected by the Glowing Hourglass' rewind mechanic
@@ -101,7 +101,7 @@ This will retrieve a `floor` save. *All arguments are optional.*
 ### SaveManager.GetRoomSave(entity `Entity?`, noHourglass `boolean = false`, listIndex `integer?`, allowSoulSave `boolean?`)
 ### SaveManager.GetRoomSave(gridIndex `integer?`, noHourglass `boolean = false`, listIndex `integer?`, allowSoulSave `boolean?`)
 
-This will retrieve a `room` save. *All arguments are optional.* 
+This will retrieve a `room` save. This is a save that lasts for the duration of the current floor, but data is separated for every room in the floor. *All arguments are optional.* 
 
 - `entity`: If an entity is provided, returns an entity specific save within the run save. Otherwise, returns arbitrary data in the save not attached to an entity.
 - `gridIndex`: If an integer is provided instead of an entity, returns a grid index-specific save
@@ -112,7 +112,7 @@ This will retrieve a `room` save. *All arguments are optional.*
 ### SaveManager.GetTempSave(entity `Entity?`, noHourglass `boolean = false`, allowSoulSave `boolean?`, allowSoulSave `boolean?)
 ### SaveManager.GetTempSave(gridIndex `integer?`, noHourglass `boolean = false`, listIndex `integer?`, allowSoulSave `boolean?`)
 
-This will retrieve a `temp` save. *All arguments are optional.* 
+This will retrieve a `temp` save. This data will persist for the current room but will reset the moment the room is exited (not counting exiting & continuing the run). *All arguments are optional.* 
 
 - `entity`: If an entity is provided, returns an entity specific save within the run save. Otherwise, returns arbitrary data in the save not attached to an entity
 - `noHourglass`: If set to `true`, the returned table will not be affected by the Glowing Hourglass' rewind mechanic
@@ -125,14 +125,14 @@ Has all the exact arguments as their non-"Try" counterparts. This will **not** c
 
 ### SaveManager.GetRerollPickupSave(pickup `EntityPickup`, noHourglass `boolean?`
 
-Provided a save for pickups that will persist between rerolls.
+A wrapper of `GetRoomSave` to provide convenient accessibility to the unique save data pickups provide. Provides a save for pickups that will persist between rerolls.
 
 - `pickup`: The EntityPickup to obtain save data from
 - `noHourglass`: If set to `true`, the returned table will not be affected by the Glowing Hourglass' rewind mechanic
 
 ### SaveManager.GetNoRerollPickupSave(pickup `EntityPickup`, noHourglass `boolean?`
 
-Provided a save for pickups that will not persist between rerolls.
+A wrapper of `GetRoomSave` to provide convenient accessibility to the unique save data pickups provide. Provides a save for pickups that will not persist between rerolls.
 
 - `pickup`: The EntityPickup to obtain save data from
 - `noHourglass`: If set to `true`, the returned table will not be affected by the Glowing Hourglass' rewind mechanic
@@ -143,7 +143,7 @@ Has all the exact arguments as their non-"Try" counterparts. This will **not** c
 
 ### SaveManager.GetDeadSeaScrollsSave()
 
-This will return the `deadSeaScrolls` save, which is intended to be used with [Dead Sea Scrolls](https://github.com/Meowlala/DeadSeaScrollsMenu).
+This will return the `deadSeaScrolls` save; a file-specific save which is intended to be used with [Dead Sea Scrolls](https://github.com/Meowlala/DeadSeaScrollsMenu).
 
 ### SaveManager.MenuProvider
 
@@ -151,15 +151,15 @@ Not a function, but instead a table preloaded with all the MenuProvider function
 
 ### SaveManager.GetMinimapAPISave()
 
-This will return the `minimapAPI` save, which is intended to be used with [MinimapAPI](https://github.com/TazTxUK/MinimapAPI). SaveManager automatically handles overriding save data that MinimapAPI would normally do itself and, as such, is stored here.
+This will return the `minimapAPI` save; a file-specific save which is intended to be used with [MinimapAPI](https://github.com/TazTxUK/MinimapAPI). SaveManager automatically handles overriding save data that MinimapAPI would normally do itself and, as such, is stored here.
 
 ### SaveManager.GetSettingsSave()
 
-This will return the `settings` save, which is intended to be used to store configuration options for your mod.
+This will return the `settings` save; a file-specific save which is intended to be used to store configuration options for your mod.
 
 ### SaveManager.GetPersistentSave()
 
-This will return the `other` save, which is intended to store anything.
+This will return the `other` save; a file-specific save which is intended to store anything.
 
 ### SaveManager.GetOutOfRoomPickupSave()
 
