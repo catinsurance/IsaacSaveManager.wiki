@@ -41,32 +41,24 @@ You'll notice that `SaveManager.GetRunSave()` has two optional arguments. You ca
 
 ## Notes on retrieving data
 
-There are many different functions for retrieving the different subcategories of data. **All of these functions will error if the save manager has not been initialized or the data has not been loaded from file before they were called.**
-
-In regards to entities, this supports players, familiars, pickups, slots, grid indexes, bombs, and persistent NPCs. **Only players and familiars** can be provided into the Run and Floor saves.
-
-If your data is a pickup, and attempt to use a generic save data getter, it will return a table of the following:
+1. There are many different functions for retrieving the different subcategories of data. **All of these functions will error if the save manager has not been initialized or the data has not been loaded from file before they were called.**
+2. In regards to entities, this supports players, familiars, pickups, slots, grid indexes, bombs, and persistent NPCs. **Only players and familiars** can be provided into the Run and Floor saves.
+3. If your data is a pickup, and attempt to use a generic save data getter, it will return a table of the following:
 - `InitSeed` - A stored InitSeed for internal tracking purposes.
 - `RerollSave` - For save data. Will not reset when an item is rerolled or flipped.
 - `NoRerollSave` - For save data. Will reset when an item is rerolled or flipped.
 - `InitSeedBackup` - When an item is rerolled or flipped, a backup of `InitSeed` is stored here. Used to check if the next reroll or flip has this stored InitSeed.
 - `NoRerollSaveBackup` - When an item is rerolled or flipped, a backup of `NoRerollSave` is stored here. Will restore `NoRerollSave` with itself instead of resetting it if the `InitSeedBackup` check goes through.
-
-There is no punishment for storing data directly at the root of the table, however default data will only fill into RerollSave and NoRerollSave. SaveManager provides unique functions to handle getting the right pickup save for you
+4. There is no punishment for storing data directly at the root of the table, however default data will only fill into RerollSave and NoRerollSave. SaveManager provides unique functions to handle getting the right pickup save for you
 
 ```lua
 local mod = RegisterMod("My spectacular mod", 1)
 local saveManager = include("scripts.save_manager")
 saveManager.Init(mod)
 
-function mod:GetPickupSave(pickup, rerollPersist)
-    local pickupSave = saveManager.GetRoomFloorSave(pickup)
-    return rerollPersist and pickupSave.RerollSave or pickupSave.NoRerollSave
-end
-
 function mod:OnPickupInit(pickup)
-    local saveData = mod:GetNoRerollPickupSave(pickup) --This save data will not persist when the pickup is rerolled or flipped
-    local rerollSaveData = mod:GetRerollPickupSave(pickup, true) --This save data will persist when the pickup is rerolled or flipped
+    local saveData = saveManager.GetNoRerollPickupSave(pickup) --This save data will not persist when the pickup is rerolled or flipped
+    local rerollSaveData = saveManager.GetRerollPickupSave(pickup) --This save data will persist when the pickup is rerolled or flipped
     if not rerollSaveData.Foo then
         rerollSaveData.Foo = "Foo"
         saveData.Bar = "Bar"
@@ -76,8 +68,9 @@ function mod:OnPickupInit(pickup)
 end
 mod:AddCallback(ModCallbacks.MC_POST_PICKUP_INIT, mod.OnPickupInit)
 ```
+5. The save manager, when resetting data of any kind, populates a new, empty table with the default data it's expected to have normally. As tables are "addresses" to the actual stored location in memory of your variables, if you try and save the table elsewhere like in a local variable, it is extremely likely to become out-of-sync with the save manager! Whenever you need your save data, ALWAYS stick to using the appropriate functions for fetching them, which is described later below.
 
-Lastly, **DO NOT ACCESS SAVE DATA AT RUNTIME!! YOUR MOD WILL ERROR!!**
+6. Lastly, **DO NOT ACCESS SAVE DATA AT RUNTIME!! YOUR MOD WILL ERROR!!**
 By runtime, this means right inside the lua file that's loaded when the mod is loaded, which is while the game is booting up. If you have arbitrary data you wish to use as early as possible, please use the `POST_DATA_LOAD` callback explained within the [Callbacks page](https://github.com/catinsurance/IsaacSaveManager/wiki/Callbacks)
 
 ## Data retrieval functions
