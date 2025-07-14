@@ -28,12 +28,14 @@ This will create data that will always be present in a `floor` save. *dataKey is
 - `defaultSaveKey`: Provide nothing/nil to add arbitrary data or any of the default save keys for data specific to that key.
 - `noHourglass`: If `true`, will instead add the data to the game save that is not affected by the Glowing Hourglass' rewind mechanic.
 
-### SaveManager.Utility.AddDefaultRoomData(`string` defaultSaveKey, `boolean` noHourglass = false)
+### SaveManager.Utility.AddDefaultTempData(`string` defaultSaveKey, `boolean` noHourglass = false)
 
-This will create data that will always be present in a `room` save. *dataKey is not optional. noHourglass is.* 
+This will create data that will always be present in a `temp` save. *dataKey is not optional. noHourglass is.* 
 
 - `defaultSaveKey`: Provide nothing/nil to add arbitrary data or any of the default save keys for data specific to that key.
 - `noHourglass`: If `true`, will instead add the data to the game save that is not affected by the Glowing Hourglass' rewind mechanic.
+
+There is an intentional lack of AddDefaultRoomData due to the discrepancy of where default data is stored and where it is actually located in a loaded save in this scenario, needing to be nested within another table with the room's ListIndex as a key. Saves must of course exist outside of a run, and default data cannot support having a ListIndex specified when this is the case.
 
 ### Adding default data for runs and for file-persistent data
 ```lua
