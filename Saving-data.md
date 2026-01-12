@@ -49,7 +49,7 @@ You'll notice that `SaveManager.GetRunSave()` has two optional arguments. You ca
 - `NoRerollSave` - For save data. Will reset when an item is rerolled or flipped.
 - `InitSeedBackup` - When an item is rerolled or flipped, a backup of `InitSeed` is stored here. Used to check if the next reroll or flip has this stored InitSeed.
 - `NoRerollSaveBackup` - When an item is rerolled or flipped, a backup of `NoRerollSave` is stored here. Will restore `NoRerollSave` with itself instead of resetting it if the `InitSeedBackup` check goes through.
-4. There is no punishment for storing data directly at the root of the table, however default data will only fill into RerollSave and NoRerollSave. SaveManager provides unique functions to handle getting the right pickup save for you
+4. There is no punishment for storing data directly at the root of the table, however default data will only fill into RerollSave and NoRerollSave. SaveManager provides unique functions to handle getting the right pickup save for you.
 
 ```lua
 local mod = RegisterMod("My spectacular mod", 1)
@@ -71,7 +71,7 @@ mod:AddCallback(ModCallbacks.MC_POST_PICKUP_INIT, mod.OnPickupInit)
 5. The save manager, when resetting data of any kind, populates a new, empty table with the default data it's expected to have normally. As tables are "addresses" to the actual stored location in memory of your variables, if you try and save the table elsewhere like in a local variable, it is extremely likely to become out-of-sync with the save manager! Whenever you need your save data, ALWAYS stick to using the appropriate functions for fetching them, which is described later below.
 
 6. Lastly, **DO NOT ACCESS SAVE DATA AT RUNTIME!! YOUR MOD WILL ERROR!!**
-By runtime, this means right inside the lua file that's loaded when the mod is loaded, which is while the game is booting up. If you have arbitrary data you wish to use as early as possible, please use the `POST_DATA_LOAD` callback explained within the [Callbacks page](https://github.com/catinsurance/IsaacSaveManager/wiki/Callbacks)
+By runtime, this means right inside the lua file that's loaded when the mod is loaded, which is while the game is booting up. If you have arbitrary data you wish to use as early as possible, please use the `POST_DATA_LOAD` callback explained within the [Callbacks page](https://github.com/catinsurance/IsaacSaveManager/wiki/Callbacks).
 
 ## Data retrieval functions
 
@@ -79,17 +79,17 @@ By runtime, this means right inside the lua file that's loaded when the mod is l
 
 This will retrieve a `run` save. This is data that will last the entire run. *All arguments are optional.* 
 
-- `entity`: If an entity is provided, returns an entity specific save within the run save. Otherwise, returns arbitrary data in the save not attached to an entity
-- `noHourglass`: If set to `true`, the returned table will not be affected by the Glowing Hourglass' rewind mechanic
-- `allowSoulSave`: If set to `true`, and if the passed entity is The Soul as the active form, will return a differently indexed save
+- `entity`: If an entity is provided, returns an entity specific save within the run save. Otherwise, returns arbitrary data in the save not attached to an entity.
+- `noHourglass`: If set to `true`, the returned table will not be affected by the Glowing Hourglass' rewind mechanic.
+- `allowSoulSave`: If set to `true`, and if the passed entity is The Soul as the active form, will return a differently indexed save.
 
 ### SaveManager.GetFloorSave(entity `Entity?`, noHourglass `boolean = false`, allowSoulSave `boolean`)
 
 This will retrieve a `floor` save. This data will last for the duration of the current floor. *All arguments are optional.* 
 
-- `entity`: If an entity is provided, returns an entity specific save within the run save. Otherwise, returns arbitrary data in the save not attached to an entity
-- `noHourglass`: If set to `true`, the returned table will not be affected by the Glowing Hourglass' rewind mechanic
-- `allowSoulSave`: If set to `true`, and if the passed entity is The Soul as the active form, will return a differently indexed save
+- `entity`: If an entity is provided, returns an entity specific save within the run save. Otherwise, returns arbitrary data in the save not attached to an entity.
+- `noHourglass`: If set to `true`, the returned table will not be affected by the Glowing Hourglass' rewind mechanic.
+- `allowSoulSave`: If set to `true`, and if the passed entity is The Soul as the active form, will return a differently indexed save.
 
 ### SaveManager.GetRoomSave(entity `Entity?`, noHourglass `boolean = false`, listIndex `integer?`, allowSoulSave `boolean?`)
 ### SaveManager.GetRoomSave(gridIndex `integer?`, noHourglass `boolean = false`, listIndex `integer?`, allowSoulSave `boolean?`)
@@ -97,20 +97,21 @@ This will retrieve a `floor` save. This data will last for the duration of the c
 This will retrieve a `room` save. This is a save that lasts for the duration of the current floor, but data is separated for every room in the floor. *All arguments are optional.* 
 
 - `entity`: If an entity is provided, returns an entity specific save within the run save. Otherwise, returns arbitrary data in the save not attached to an entity.
-- `gridIndex`: If an integer is provided instead of an entity, returns a grid index-specific save
-- `noHourglass`: If set to `true`, the returned table will not be affected by the Glowing Hourglass' rewind mechanic
-- `listIndex`: If provided, returns save data for the provided `listIndex` instead of the index of the current room
-- `allowSoulSave`: If set to `true`, and if the passed entity is The Soul as the active form, will return a differently indexed save
+- `gridIndex`: If an integer is provided instead of an entity, returns a grid index-specific save. This is primarily meant for grid entities, not to be confused with RoomDescriptor.GridIndex.
+- `noHourglass`: If set to `true`, the returned table will not be affected by the Glowing Hourglass' rewind mechanic.
+- `listIndex`: If provided, returns save data for the provided `listIndex` instead of the index of the current room.
+- `allowSoulSave`: If set to `true`, and if the passed entity is The Soul as the active form, will return a differently indexed save.
 
 ### SaveManager.GetTempSave(entity `Entity?`, noHourglass `boolean = false`, allowSoulSave `boolean?`, allowSoulSave `boolean?)
 ### SaveManager.GetTempSave(gridIndex `integer?`, noHourglass `boolean = false`, listIndex `integer?`, allowSoulSave `boolean?`)
 
 This will retrieve a `temp` save. This data will persist for the current room but will reset the moment the room is exited (not counting exiting & continuing the run). *All arguments are optional.* 
 
-- `entity`: If an entity is provided, returns an entity specific save within the run save. Otherwise, returns arbitrary data in the save not attached to an entity
-- `noHourglass`: If set to `true`, the returned table will not be affected by the Glowing Hourglass' rewind mechanic
-- `listIndex`: If provided, returns save data for the provided `listIndex` instead of the index of the current room
-- `allowSoulSave`: If set to `true`, and if the passed entity is The Soul as the active form, will return a differently indexed save
+- `entity`: If an entity is provided, returns an entity specific save within the run save. Otherwise, returns arbitrary data in the save not attached to an entity.
+- `gridIndex`: If an integer is provided instead of an entity, returns a grid index-specific save. This is primarily meant for grid entities, not to be confused with RoomDescriptor.GridIndex.
+- `noHourglass`: If set to `true`, the returned table will not be affected by the Glowing Hourglass' rewind mechanic.
+- `listIndex`: If provided, returns save data for the provided `listIndex` instead of the index of the current room.
+- `allowSoulSave`: If set to `true`, and if the passed entity is The Soul as the active form, will return a differently indexed save.
 
 ### SaveManager.TryGet[Run/Floor/Room/Temp]Save()
 
@@ -120,15 +121,15 @@ Has all the exact arguments as their non-"Try" counterparts. This will **not** c
 
 A wrapper of `GetRoomSave` to provide convenient accessibility to the unique save data pickups provide. Provides a save for pickups that will persist between rerolls.
 
-- `pickup`: The EntityPickup to obtain save data from
-- `noHourglass`: If set to `true`, the returned table will not be affected by the Glowing Hourglass' rewind mechanic
+- `pickup`: The EntityPickup to obtain save data from.
+- `noHourglass`: If set to `true`, the returned table will not be affected by the Glowing Hourglass' rewind mechanic.
 
 ### SaveManager.GetNoRerollPickupSave(pickup `EntityPickup`, noHourglass `boolean?`
 
 A wrapper of `GetRoomSave` to provide convenient accessibility to the unique save data pickups provide. Provides a save for pickups that will not persist between rerolls.
 
-- `pickup`: The EntityPickup to obtain save data from
-- `noHourglass`: If set to `true`, the returned table will not be affected by the Glowing Hourglass' rewind mechanic
+- `pickup`: The EntityPickup to obtain save data from.
+- `noHourglass`: If set to `true`, the returned table will not be affected by the Glowing Hourglass' rewind mechanic.
 
 ### SaveManager.TryGet[GetRerollPickup/GetNoRerollPickup]Save()
 
