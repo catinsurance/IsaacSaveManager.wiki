@@ -4,12 +4,7 @@ Trigger your own code during certain events inside the Save Manager.
 
 ## Adding callbacks
 
-Adding callbacks within your mod is quite simple! It must be done after the manager is initialized. It works similarly to how you would add a normal callback for your mod.
-
-### SaveManager.AddCallback(`string` callbackID, `function` callback)
-
-- `callbackID` See available callback IDs below for available options
-- `callback` The function that the `callbackID` should call upon when it's triggered
+Adding callbacks within your mod is quite simple! It must be done after the manager is initialized. It works exactly how you would add any other callback using Mod:AddCallback. SaveManager.SaveCallbacks holds unique callback IDs linked to the callback itself and your mod, which are created after initializing the save manager.
 
 ## Callback IDs
 
