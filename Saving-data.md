@@ -54,7 +54,7 @@ You'll notice that `SaveManager.GetRunSave()` has two optional arguments. You ca
 ```lua
 local mod = RegisterMod("My spectacular mod", 1)
 local saveManager = include("scripts.save_manager")
-saveManager.Init(mod)
+saveManager.Init(mod, true, true)
 
 function mod:OnPickupInit(pickup)
     local saveData = saveManager.GetNoRerollPickupSave(pickup) --This save data will not persist when the pickup is rerolled or flipped
