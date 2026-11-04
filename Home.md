@@ -22,6 +22,15 @@ local saveManager = include("path.to.save.manager") -- the path to the save mana
 saveManager.Init(mod)
 ```
 
+5. Choose whether or not to allow specific types of saves.
+
+```lua
+local allowEntitySaves = true --Enables player and familiar save data
+local allowRoomSaves = true --Enables room-specific saves
+--Having BOTH of these enabled with allow for entity saves that are restricted to rooms. This allows for effects, bombs, slot machines, and pickups.
+
+saveManager.Init(mod, allowEntitySaves, allowRoomSaves)
+```
 ***
 ## Tutorials
 
